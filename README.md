@@ -186,6 +186,8 @@ ASD-STE100 원문이 필요하면 [asd-ste100.org](https://www.asd-ste100.org/)�
 
 caveman의 입력 압축 프록시와 페이로드 타입 감지는 가져오지 않았습니다. 실행 계층이라 문서 규격의 대상이 아닙니다.
 
+**mattpocock/skills** ([`wait-what`](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what), MIT)에서 못 알아들었을 때 다시 설명하는 순서를 가져왔습니다. 빠진 맥락을 먼저 준다, 프로젝트 용어집의 말을 쓴다는 두 가지입니다. 문안은 한국어로 새로 썼습니다.
+
 같은 조직의 한국어 자산 둘이 이 규격 위에 올라갑니다. 역할이 다르므로 합치지 않습니다.
 
 - **[ux-writing-ko](https://github.com/robfold/ux-writing-ko)** — `UI` 표면 구현체. 버튼, 오류 메시지, 빈 화면 문구를 쓸 때 씁니다.
