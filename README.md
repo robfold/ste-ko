@@ -33,7 +33,7 @@ STE-KO 없이 쓴 한국어 기술 문서 8개, 17,549어절을 `scripts/lint.py
 
 STE-KO는 세 갈래 위에 섭니다. 자세한 대응은 [SPEC.md 부록 D](SPEC.md#부록-d-근거와-계보)에 있습니다.
 
-- **한국 공적 자료.** [국어기본법 제14조](https://www.law.go.kr/LSW//lsSideInfoP.do?lsiSeq=270587&joNo=0014&joBrNo=00&docCls=jo&urlMode=lsScJoRltInfoR)는 공공기관이 공문서를 국민이 알기 쉬운 용어와 문장으로 쓰도록 정합니다. 국립국어원은 [한눈에 알아보는 공공언어 바로 쓰기(2022)](https://www.korean.go.kr/front/etcData/etcDataView.do?etc_seq=699)와 [쉬운 공문서 쓰기 길잡이(2022)](https://www.korean.go.kr/front/etcData/etcDataView.do?etc_seq=700)를 펴냈고, 공공언어를 정확성과 소통성 두 영역으로 진단합니다.
+- **한국 공적 자료.** [국어기본법 제14조](https://www.law.go.kr/법령/국어기본법/제14조)는 공공기관이 공문서를 국민이 알기 쉬운 용어와 문장으로 쓰도록 정합니다. 국립국어원은 [한눈에 알아보는 공공언어 바로 쓰기(2022)](https://www.korean.go.kr/front/etcData/etcDataView.do?etc_seq=699)와 [쉬운 공문서 쓰기 길잡이(2022)](https://www.korean.go.kr/front/etcData/etcDataView.do?etc_seq=700)를 펴냈고, 공공언어를 정확성과 소통성 두 영역으로 진단합니다.
 - **국제 규격.** [ISO 24495-1:2023](https://www.iso.org/standard/78907.html)은 쉬운 언어의 원칙 네 개를 정합니다. Relevant, Findable, Understandable, Usable입니다. 적용 대상에 기술 문서와 통제 언어를 명시합니다.
 - **통제 언어 연구.** Tobias Kuhn의 [A Survey and Classification of Controlled Natural Languages](https://aclanthology.org/J14-1005/) (Computational Linguistics 40:1, 2014)가 통제 자연어 100개를 분류합니다.
 
