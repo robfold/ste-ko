@@ -203,6 +203,12 @@ STE-KO는 사람과 에이전트가 함께 참조하는 규격 문서이고, 둘
 
 검사기는 `scripts/lint.py`입니다. 의존성이 없고 표준 라이브러리만 씁니다. 이 저장소의 `README.md`, `SPEC.md`, `dictionary.md`, `SKILL.md`는 위반 0건입니다.
 
+## 시험
+
+```sh
+python3 -m unittest discover -s tests && python3 scripts/lint.py --self-test
+```
+
 ## 기여
 
 어휘 항목을 추가할 때는 [dictionary.md 기여](dictionary.md#기여) 항목을 읽습니다. 사유 없는 항목은 받지 않습니다. "어색해서"는 사유가 아닙니다.
