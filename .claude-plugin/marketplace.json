@@ -1,5 +1,5 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "ste-ko",
   "description": "한국어 답변과 업무 문구를 STE-KO 통제 언어 규격으로 통일합니다.",
   "owner": {
