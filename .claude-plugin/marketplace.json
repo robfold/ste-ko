@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "ste-ko",
-      "description": "STE-KO 스킬, 자동 출력 스타일, 린터 실행 파일을 묶은 Claude Code 플러그인입니다.",
+      "description": "STE-KO 스킬, 직접 선택하는 출력 스타일, 문장 검사기를 묶은 Claude Code 플러그인입니다.",
       "source": "./",
       "category": "productivity"
     }
