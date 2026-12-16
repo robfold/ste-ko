@@ -2,6 +2,14 @@
 
 한국어 기술 문서, 업무 메시지, AI 답변, 커밋 메시지, UI 문구에 쓰는 통제 언어 규격입니다.
 
+[**웹에서 문장 검사하기**](https://robfold.dev/ste-ko-check/) · [기여 안내](CONTRIBUTING.md)
+
+설치 없이 예문이나 내 글을 검사할 수 있습니다. 입력한 글은 브라우저에서만 처리합니다.
+
+- **댓글로 참여** — [잘못된 경고 제보](https://github.com/robfold/ste-ko/issues/13) · [UI 문구 수정 전후 예문](https://github.com/robfold/ste-ko/issues/14)
+- **Python 첫 기여** — [코드 블록 건너뛰기](https://github.com/robfold/ste-ko/issues/11) · [긴 문단의 줄 번호 표시](https://github.com/robfold/ste-ko/issues/12)
+- **판정 기준 논의** — [`최근 72시간`에도 경고가 필요할까요?](https://github.com/robfold/ste-ko/issues/10)
+
 번호가 붙은 작성 규칙 [SPEC.md](SPEC.md)와 비승인 표현 대응표 [dictionary.md](dictionary.md), 두 문서로 되어 있습니다.
 
 ## 왜 만들었나
