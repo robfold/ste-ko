@@ -11,6 +11,7 @@ SKILL = ROOT / "skills" / "ste-ko" / "SKILL.md"
 OPENAI_YAML = ROOT / "skills" / "ste-ko" / "agents" / "openai.yaml"
 SPEC = ROOT / "SPEC.md"
 DICT = ROOT / "dictionary.md"
+TASKS = ROOT / "tasks.md"
 README = ROOT / "README.md"
 BENCHMARK = ROOT / "benchmarks" / "corpus-2026-08.md"
 PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
@@ -53,19 +54,21 @@ class SteKoSkillTest(unittest.TestCase):
     def test_rule_count_claims_match_spec(self):
         spec = SPEC.read_text(encoding="utf-8")
         rules = re.findall(r"(?m)^### (\d+\.\d+)\b", spec)
-        self.assertEqual(len(rules), 73)
+        # 개수가 같아도 번호를 바꾸거나 중복해서 쓰면 기존 규칙을 찾을 수 없다.
+        chapter_sizes = (4, 9, 5, 7, 8, 5, 4, 4, 5, 5, 17)
+        expected = [f"{chapter}.{i}" for chapter, size in enumerate(chapter_sizes)
+                    for i in range(1, size + 1)]
+        self.assertCountEqual(rules, expected)
 
-        texts = [
-            self.skill,
-            spec,
-            README.read_text(encoding="utf-8"),
-            BENCHMARK.read_text(encoding="utf-8"),
-        ]
-        for text in texts:
-            self.assertNotRegex(text, r"규칙 (?:70|78)개|나머지 71개")
+        readme = README.read_text(encoding="utf-8")
+        benchmark = BENCHMARK.read_text(encoding="utf-8")
+        for text in (self.skill, spec, readme, benchmark):
+            for count in re.findall(r"규칙 (\d+)개", text):
+                self.assertEqual(int(count), len(rules))
 
-        self.assertIn("규칙 73개", self.skill)
-        self.assertIn("규칙 73개", texts[2])
+        self.assertIn(f"규칙 {len(rules)}개", self.skill)
+        self.assertIn(f"규칙 {len(rules)}개", readme)
+        self.assertIn(f"나머지 {len(rules) - 7}개 규칙", benchmark)
 
     def test_release_conditions_survive_compression(self):
         """9.4와 9.3이 스킬에서 빠지면 안전 규칙이 통째로 사라진다."""
@@ -95,10 +98,10 @@ class SteKoSkillTest(unittest.TestCase):
         self.assertEqual(hits, [], f"3.2 위반: {hits}")
 
     def test_spec_links_resolve(self):
-        self.assertTrue(SPEC.exists())
-        self.assertTrue(DICT.exists())
-        self.assertIn("SPEC.md", self.skill)
-        self.assertIn("dictionary.md", self.skill)
+        for doc in (SPEC, DICT, TASKS):
+            with self.subTest(doc=doc.name):
+                self.assertTrue(doc.is_file())
+                self.assertIn(f"[{doc.name}](../../{doc.name})", self.skill)
 
     def test_lint_self_test_passes(self):
         """검사기가 스스로 만든 위반 샘플을 잡는지 본다."""
@@ -110,10 +113,10 @@ class SteKoSkillTest(unittest.TestCase):
     def test_repo_docs_pass_lint(self):
         """규격 문서가 자기 검사를 통과해야 한다."""
         import subprocess
-        targets = [str(ROOT / f) for f in ("README.md", "SPEC.md", "dictionary.md")]
+        targets = [README, SPEC, DICT, TASKS, SKILL, OUTPUT_STYLE, BENCHMARK]
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "lint.py"), *targets,
                             "--surface", "문서"], capture_output=True, text=True)
-        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_openai_interface_exists(self):
         self.assertIn("$ste-ko", OPENAI_YAML.read_text(encoding="utf-8"))
