@@ -5,7 +5,7 @@
   python3 scripts/lint.py 'copy/**/*.md' --surface UI
   python3 scripts/lint.py --self-test
 
-의존성 없음. 위반이 있으면 종료 코드 1을 낸다.
+의존성 없음. 종료 코드는 통과 0, 위반 1, 입력 오류 2다.
 """
 import argparse
 import glob
@@ -129,9 +129,7 @@ def load_dictionary(path=None):
     어간 표기 규칙 — `-`로 끝나면 활용형 전체, `다`로 끝나는 기본형도 활용형 전체,
     표시가 없으면 그 형태 그대로다.
     """
-    path = Path(path) if path else ROOT / "dictionary.md"
-    if not path.exists():
-        return []
+    path = ROOT / "dictionary.md" if path is None else Path(path)
     out = []
     for line in path.read_text(encoding="utf-8").split("\n"):
         # 한 칸에 `/` 로 여러 항목을 적은 줄(`-와 관련하-` / `-와 관련되-`)도 읽는다.
@@ -317,18 +315,39 @@ def main():
     if not a.paths:
         ap.error("검사할 파일이 없다")
 
-    vocab = [] if a.no_vocab else load_dictionary(a.dictionary)
-    files = [f for p in a.paths for f in (glob.glob(p, recursive=True) or [p])]
-    total = 0
-    for f in files:
-        if not Path(f).is_file():
-            print(f"{f}: 파일이 없다", file=sys.stderr)
+    try:
+        vocab = [] if a.no_vocab else load_dictionary(a.dictionary)
+    except (OSError, UnicodeDecodeError) as exc:
+        ap.error(f"사전을 읽을 수 없다: {a.dictionary or ROOT / 'dictionary.md'} ({exc})")
+
+    checked = total = 0
+    input_error = False
+    for pattern in a.paths:
+        # 대괄호가 든 문서 이름도 경로 그대로 받을 수 있어야 한다.
+        if Path(pattern).is_file():
+            files = [pattern]
+        else:
+            files = [f for f in glob.iglob(pattern, recursive=True) if Path(f).is_file()]
+        if not files:
+            print(f"{pattern}: 검사할 파일이 없다", file=sys.stderr)
+            input_error = True
             continue
-        for lineno, rule, msg in check(f, a.surface, vocab):
-            loc = f"{f}:{lineno}" if lineno else f
-            print(f"{loc}\t{rule}\t{msg}")
-            total += 1
-    print(f"\n{len(files)}개 파일, 위반 {total}건 (표면 {a.surface})", file=sys.stderr)
+        for f in files:
+            try:
+                hits = check(f, a.surface, vocab)
+            except (OSError, UnicodeDecodeError) as exc:
+                print(f"{f}: 파일을 읽을 수 없다 ({exc})", file=sys.stderr)
+                input_error = True
+                continue
+            checked += 1
+            for lineno, rule, msg in hits:
+                loc = f"{f}:{lineno}" if lineno else f
+                print(f"{loc}\t{rule}\t{msg}")
+            total += len(hits)
+    if checked:
+        print(f"\n{checked}개 파일, 위반 {total}건 (표면 {a.surface})", file=sys.stderr)
+    if input_error:
+        return 2
     return 1 if total else 0
 
 
