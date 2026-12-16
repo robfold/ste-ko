@@ -165,21 +165,40 @@ def strip_noise(line):
     return line
 
 
+_CODE_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)")
+
+
+def mask_code_and_frontmatter(text):
+    """코드 펜스와 frontmatter를 빈 줄로 바꿔 원래 줄 번호를 유지한다."""
+    lines = text.split("\n")
+    in_frontmatter = lines[0].strip() == "---"
+    fence = ""
+    for i, raw in enumerate(lines):
+        if in_frontmatter:
+            lines[i] = ""
+            if i and raw.strip() == "---":
+                in_frontmatter = False
+            continue
+
+        match = _CODE_FENCE.match(raw)
+        if fence:
+            lines[i] = ""
+            if match:
+                mark, rest = match.groups()
+                if mark[0] == fence[0] and len(mark) >= len(fence) and not rest.strip(" \t"):
+                    fence = ""
+        elif match:
+            mark, rest = match.groups()
+            if mark[0] == "~" or "`" not in rest:
+                fence = mark
+                lines[i] = ""
+    return "\n".join(lines)
+
+
 def prose_lines(text):
-    """산문 줄만 (번호, 원문 문자열)로 낸다. 코드 펜스·표·인용·frontmatter는 건너뛴다."""
-    in_fence = in_front = False
+    """코드와 frontmatter를 가린 글에서 산문 줄만 낸다."""
     for i, raw in enumerate(text.split("\n"), 1):
-        if raw.startswith("```"):
-            in_fence = not in_fence
-            continue
-        if i == 1 and raw.strip() == "---":
-            in_front = True
-            continue
-        if in_front:
-            if raw.strip() == "---":
-                in_front = False
-            continue
-        if in_fence or not raw.strip():
+        if not raw.strip():
             continue
         if raw.lstrip().startswith(("|", ">", "    ", "\t")):
             continue
@@ -192,7 +211,7 @@ def sentences(line):
 
 def check(path, surface, vocab):
     limit = SURFACES[surface]
-    text = Path(path).read_text(encoding="utf-8")
+    text = mask_code_and_frontmatter(Path(path).read_text(encoding="utf-8"))
     hits = []
     tails, tail_lines = [], []
 
@@ -235,7 +254,7 @@ def check(path, surface, vocab):
 
     # 4.7 문단 문장 수
     for block in re.split(r"\n\s*\n", text):
-        if re.match(r"\s*(?:```|\||>|#|[-*+]\s|\d+\.\s)", block):
+        if re.match(r"\s*(?:\||>|#|[-*+]\s|\d+\.\s)", block):
             continue
         joined = " ".join(l for _, l in prose_lines(block))
         n = len(sentences(strip_noise(joined)))

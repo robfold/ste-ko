@@ -29,6 +29,55 @@ class LintCliTest(unittest.TestCase):
         self.assertIn("bad.md:1\t8.1", result.stdout)
         self.assertIn("2개 파일, 위반 1건", result.stderr)
 
+    def test_fenced_code_is_not_checked_as_prose(self):
+        for fence in ("~~~", "```"):
+            with self.subTest(fence=fence):
+                (self.root / "example.md").write_text(
+                    f"{fence}python\n값은 3~5개다.\n{fence}\n\n값은 3~5개다.\n",
+                    encoding="utf-8",
+                )
+                result = self.lint("example.md", "--surface", "문서")
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual([hit.split("\t")[:2] for hit in result.stdout.splitlines()],
+                                 [["example.md:5", "8.1"]])
+
+    def test_fence_ignores_other_shorter_and_nonclosing_markers(self):
+        for mark, other in (("~", "`"), ("`", "~")):
+            with self.subTest(mark=mark):
+                (self.root / "example.md").write_text(
+                    f"  {mark * 4}text\n"
+                    f"{other * 4}\n"
+                    f"{mark * 3}\n"
+                    f"{mark * 4}text\n"
+                    "값은 3~5개다.\n"
+                    f" {mark * 5} \t\n"
+                    "값은 3~5개다.\n",
+                    encoding="utf-8",
+                )
+                result = self.lint("example.md")
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual([hit.split("\t")[:2] for hit in result.stdout.splitlines()],
+                                 [["example.md:7", "8.1"]])
+
+    def test_fenced_paragraphs_are_not_checked_after_a_blank_line(self):
+        paragraph = " ".join(f"값은 {n}개다." for n in range(1, 8))
+        for fence in ("~~~", "```"):
+            with self.subTest(fence=fence):
+                (self.root / "example.md").write_text(
+                    f"{fence}text\n예시\n\n{paragraph}\n{fence}\n\n파일을 읽었다.\n",
+                    encoding="utf-8",
+                )
+                result = self.lint("example.md")
+                self.assertEqual(result.returncode, 0, result.stdout)
+                self.assertEqual(result.stdout, "")
+
+                with (self.root / "example.md").open("a", encoding="utf-8") as document:
+                    document.write(f"\n{paragraph}\n")
+                result = self.lint("example.md")
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual([hit.split("\t")[:2] for hit in result.stdout.splitlines()],
+                                 [["example.md", "4.7"]])
+
     def test_missing_file_or_unmatched_pattern_is_an_input_error(self):
         for path in ("missing.md", "none/**/*.md", "."):
             with self.subTest(path=path):
