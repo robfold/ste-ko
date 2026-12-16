@@ -213,6 +213,8 @@ python3 -m unittest discover -s tests && python3 scripts/lint.py --self-test
 
 ## 기여
 
+[기여 안내](CONTRIBUTING.md)에서 바로 보낼 수 있는 수정과 먼저 논의할 제안을 확인하세요. 보안 문제는 [비공개 신고 안내](SECURITY.md)를 따릅니다.
+
 어휘 항목을 추가할 때는 [dictionary.md 기여](dictionary.md#기여) 항목을 읽습니다. 사유 없는 항목은 받지 않습니다. "어색해서"는 사유가 아닙니다.
 
 ## 저장소 언어 원칙

@@ -1,0 +1,27 @@
+name: 기능·규칙 제안
+description: 구현 전에 기능, 규칙, 어휘 또는 기본 동작을 논의합니다.
+body:
+  - type: markdown
+    attributes:
+      value: "관리자가 적용 범위를 확인한 뒤 구현하세요. 보안 문제는 [비공개 신고 안내](https://github.com/robfold/ste-ko/blob/main/SECURITY.md)를 따르세요. 개인정보와 비밀값은 제외하세요."
+  - type: textarea
+    id: problem
+    attributes:
+      label: 겪은 문제와 제안
+      description: 어떤 상황에서 무엇이 모호한지, 지금 방법과 제안한 방법이 어떻게 다른지 적으세요.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: 적용할 예시와 제외할 예시
+      description: 해당하는 글 종류와 기존 규칙 번호를 적으세요. 새 어휘라면 대체 표현과 쓸 조건을 알려 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 기존 사용자에게 미칠 영향
+      description: 기본 동작과 호환성에 미치는 영향을 적으세요. 바뀌는 동작이 있다면 이전 방법과 되돌리는 방법도 적으세요.
+    validations:
+      required: true
