@@ -1,0 +1,27 @@
+name: 오류 제보
+description: 기존 규칙과 다른 검사 결과나 잘못된 설명을 알립니다.
+body:
+  - type: markdown
+    attributes:
+      value: "보안 문제는 [비공개 신고 안내](https://github.com/robfold/ste-ko/blob/main/SECURITY.md)를 따르세요. 비밀값과 개인정보를 지운 예문만 사용하세요."
+  - type: input
+    id: context
+    attributes:
+      label: 확인한 판본과 환경
+      description: 문서 주소나 판본, 사용한 도구를 적으세요. 판본을 모르면 모른다고 적으세요.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 최소 예문과 재현 절차
+      description: 검사기 오류라면 문서·대화·코딩·UI 중 어디에서 어떤 명령을 실행했는지 알려 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 기대한 결과와 실제 결과
+      description: 두 결과를 구분하고 해당 규칙 번호가 있으면 함께 적으세요.
+    validations:
+      required: true
