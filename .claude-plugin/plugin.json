@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "ste-ko",
   "displayName": "STE-KO",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "원할 때 한국어 문장을 STE-KO 규격으로 작성하거나 검사합니다.",
   "author": {
     "name": "Rob"
