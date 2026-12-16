@@ -118,13 +118,24 @@ class SteKoSkillTest(unittest.TestCase):
                             "--surface", "문서"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
-    def test_openai_interface_exists(self):
-        self.assertIn("$ste-ko", OPENAI_YAML.read_text(encoding="utf-8"))
+    def test_only_the_user_can_invoke_the_skill(self):
+        metadata = self.skill.split("---", 2)[1]
+        self.assertRegex(metadata, r"(?m)^disable-model-invocation: true$")
+        interface = OPENAI_YAML.read_text(encoding="utf-8")
+        self.assertIn("$ste-ko", interface)
+        self.assertRegex(interface, r"(?m)^policy:\n  allow_implicit_invocation: false$")
+
+    def test_release_version_matches_public_documents(self):
+        version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+        self.assertRegex(version, r"^\d+\.\d+\.\d+$")
+        self.assertEqual(json.loads(PLUGIN.read_text(encoding="utf-8"))["version"], version)
+        self.assertIn(f"버전 {version} (", SPEC.read_text(encoding="utf-8"))
+        self.assertIn(f"[{version}](CHANGELOG.md)", README.read_text(encoding="utf-8"))
+        self.assertIn(f"## {version} ", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
 
     def test_claude_plugin_manifest_resolves_components(self):
         manifest = json.loads(PLUGIN.read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], "ste-ko")
-        self.assertEqual(manifest["version"], "0.5.1")
         output_style = ROOT / manifest["outputStyles"]
         self.assertEqual(output_style.resolve(), OUTPUT_STYLE.resolve())
         self.assertTrue(output_style.is_file())
@@ -145,10 +156,13 @@ class SteKoSkillTest(unittest.TestCase):
         self.assertEqual(marketplace["plugins"][0]["name"], "ste-ko")
         self.assertEqual(marketplace["plugins"][0]["source"], "./")
 
-    def test_claude_output_style_is_forced_and_keeps_coding(self):
+    def test_claude_output_style_is_optional_and_keeps_coding(self):
         output_style = OUTPUT_STYLE.read_text(encoding="utf-8")
-        self.assertRegex(output_style, r"(?m)^force-for-plugin: true$")
+        self.assertNotIn("force-for-plugin:", output_style)
         self.assertRegex(output_style, r"(?m)^keep-coding-instructions: true$")
+        readme = README.read_text(encoding="utf-8")
+        self.assertIn("/output-style ste-ko:STE-KO", readme)
+        self.assertIn("/output-style default", readme)
 
     def test_plugin_linter_is_executable_and_passes_self_test(self):
         import subprocess

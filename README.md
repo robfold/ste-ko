@@ -81,18 +81,24 @@ npx skills add robfold/ste-ko
 
 에이전트가 읽는 [SKILL.md](skills/ste-ko/SKILL.md)에는 네 표면의 핵심 규칙과 예문이 있습니다. 규칙 73개 전체는 [SPEC.md](SPEC.md)에서 확인합니다. 스킬 폴더만 설치했다면 이 저장소에서 [어휘 대응표](dictionary.md)와 [업무 항목 예문](tasks.md)을 열 수 있습니다.
 
-`/ste-ko 문서|대화|코딩|UI`로 표면을 바꿉니다. 기본은 `대화`입니다.
+스킬을 호출한 요청에만 적용합니다. Codex에서는 `$ste-ko 문서 이 절차서를 검토해 줘`처럼 씁니다. 표면은 `문서`, `대화`, `코딩`, `UI` 중에서 선택합니다. 생략하면 스킬은 `대화`를 씁니다.
 
 ### Claude Code 플러그인으로 설치
 
-플러그인은 STE-KO 스킬, 자동 출력 스타일, `ste-ko-lint` 실행 파일을 함께 설치합니다.
+플러그인은 STE-KO 스킬, 출력 스타일, `ste-ko-lint` 실행 파일을 함께 설치합니다. 설치만으로는 답변 문체가 바뀌지 않습니다.
 
 ```bash
 claude plugin marketplace add robfold/ste-ko
 claude plugin install ste-ko@ste-ko --scope user
 ```
 
-플러그인을 켜면 `STE-KO` 출력 스타일이 자동으로 적용됩니다. 기존 코딩 지침은 유지됩니다.
+Claude Code를 다시 시작한 뒤 원하는 범위를 고르세요.
+
+- 한 번만 쓸 때는 `/ste-ko:ste-ko 문서 이 절차서를 검토해 줘`처럼 요청합니다.
+- 계속 쓰려면 `/output-style ste-ko:STE-KO`를 선택합니다. 기존 코딩 지침은 유지합니다.
+- 기본 문체로 돌아가려면 `/output-style default`를 실행합니다. 다른 문체를 쓰던 경우에는 `/output-style` 목록에서 다시 선택합니다.
+
+기존에 직접 선택한 문체나 `CLAUDE.md`와 `AGENTS.md`에 적은 지침은 업데이트해도 남습니다.
 
 설치 전에 로컬 플러그인을 엄격하게 검사할 수 있습니다.
 
@@ -201,7 +207,7 @@ STE-KO는 사람과 에이전트가 함께 참조하는 규격 문서이고, 둘
 
 ## 상태
 
-작성 규격은 [0.5.0](SPEC.md), Claude Code 플러그인은 [0.5.1](.claude-plugin/plugin.json)입니다. 규칙 73개의 번호는 유지합니다. 규칙을 없앨 때 번호를 다시 쓰지 않고 `폐기`로 표시합니다.
+작성 규격과 Claude Code 플러그인은 [0.6.0](CHANGELOG.md)입니다. 규칙 73개의 번호는 유지합니다. 규칙을 없앨 때 번호를 다시 쓰지 않고 `폐기`로 표시합니다.
 
 검사기 `scripts/lint.py`는 Python 표준 라이브러리만 씁니다. 자동 시험은 README, 규격, 어휘표, 업무 항목 예문, 스킬, 출력 스타일, 실측 보고서를 `문서` 표면으로 검사합니다.
 
