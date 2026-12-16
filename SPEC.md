@@ -686,7 +686,7 @@ STE-KO가 무엇에 기대고 무엇을 새로 썼는지 밝힌다. 규칙마다
 
 | 자료 | 발행 | 무엇을 정하나 | STE-KO에서 닿는 곳 |
 |---|---|---|---|
-| [국어기본법 제14조](https://www.law.go.kr/LSW//lsSideInfoP.do?lsiSeq=270587&joNo=0014&joBrNo=00&docCls=jo&urlMode=lsScJoRltInfoR) | 법률 | 공공기관은 공문서를 국민이 알기 쉬운 용어와 문장으로 쓴다 | 0.2 목표 |
+| [국어기본법 제14조](https://www.law.go.kr/법령/국어기본법/제14조) | 법률 | 공공기관은 공문서를 국민이 알기 쉬운 용어와 문장으로 쓴다 | 0.2 목표 |
 | 어문규범 5종 | 국어심의회 | 한글 맞춤법, 표준어 규정, 표준 발음법, 외래어 표기법, 국어의 로마자 표기법 | 8장, dictionary I절 |
 | [한눈에 알아보는 공공언어 바로 쓰기(개정판)](https://www.korean.go.kr/front/etcData/etcDataView.do?etc_seq=699) | 국립국어원 2022 (11-1371028-000900-01) | 부록에 `필수 개선 행정용어 100개`, `꼭 가려 써야 할 일본어 투 용어 50개` | dictionary D절, E절 |
 | [쉬운 공문서 쓰기 길잡이](https://www.korean.go.kr/front/etcData/etcDataView.do?etc_seq=700) | 국립국어원 2022 (11-1371028-000915-01) | 공공언어의 요건, 단계별 문서 작성, 유형별 실제 문서 | 5장, 6장 |
