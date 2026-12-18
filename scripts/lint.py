@@ -11,6 +11,7 @@ import argparse
 import glob
 import re
 import sys
+from itertools import groupby
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -234,14 +235,19 @@ def check(path, surface, vocab):
             hits.append((tail_lines[i], "4.8", f"`{tails[i]}`가 {run}문장 연속"))
 
     # 4.7 문단 문장 수
-    for block in re.split(r"\n\s*\n", text):
+    lines = enumerate(text.split("\n"), 1)
+    for blank, group in groupby(lines, key=lambda row: not row[1].strip()):
+        if blank:
+            continue
+        lineno, first_line = next(group)
+        block = "\n".join([first_line, *(line for _, line in group)])
         if re.match(r"\s*(?:```|\||>|#|[-*+]\s|\d+\.\s)", block):
             continue
         joined = " ".join(l for _, l in prose_lines(block))
         n = len(sentences(strip_noise(joined)))
         if n > limit["para"]:
-            first = block.strip().split("\n")[0][:28]
-            hits.append((0, "4.7", f"문단에 {n}문장 (상한 {limit['para']}) — {first}…"))
+            first = first_line.lstrip()[:28]
+            hits.append((lineno, "4.7", f"문단에 {n}문장 (상한 {limit['para']}) — {first}…"))
 
     return sorted(hits)
 

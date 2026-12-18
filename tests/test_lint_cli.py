@@ -29,6 +29,14 @@ class LintCliTest(unittest.TestCase):
         self.assertIn("bad.md:1\t8.1", result.stdout)
         self.assertIn("2개 파일, 위반 1건", result.stderr)
 
+    def test_long_paragraphs_report_their_first_line(self):
+        paragraph = "서버를 켰다. 점검을 시작했다. 시간이 걸렸다.\n끝났다. 결과를 봤다. 파일을 열었다. 목록을 읽었다."
+        (self.root / "long.md").write_text(
+            f"서버가 멈췄다.\n\n{paragraph}\n\n   \n{paragraph}", encoding="utf-8")
+        result = self.lint("long.md", "--surface", "문서")
+        locations = [line.split("\t")[0] for line in result.stdout.splitlines() if "\t4.7\t" in line]
+        self.assertEqual(locations, ["long.md:3", "long.md:7"])
+
     def test_missing_file_or_unmatched_pattern_is_an_input_error(self):
         for path in ("missing.md", "none/**/*.md", "."):
             with self.subTest(path=path):
