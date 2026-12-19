@@ -91,6 +91,8 @@ STE-KO는 세 갈래 위에 섭니다. 자세한 대응은 [SPEC.md 부록 D](SP
 npx skills add robfold/ste-ko
 ```
 
+`skills.sh`의 Snyk Critical 경고는 2026-11-29 스냅샷(v0.6.0 이전)에 있던 `force-for-plugin: true`와 매 응답 적용 지침을 근거로 하며, 재색인·재검사 요청은 [vercel-labs/skills#3164](https://github.com/vercel-labs/skills/issues/3164)와 [robfold/ste-ko#20](https://github.com/robfold/ste-ko/issues/20)에 있습니다. 이 강제 적용 설정은 [v0.6.0](https://github.com/robfold/ste-ko/commit/9b31c49)에서 제거했고, 현재 `main`(v0.8.0 이상)은 `disable-model-invocation: true`와 `allow_implicit_invocation: false`로 사용자가 요청한 범위에만 적용합니다.
+
 에이전트가 읽는 [SKILL.md](skills/ste-ko/SKILL.md)에는 네 표면의 핵심 규칙과 예문이 있습니다. 규칙 73개 전체는 [SPEC.md](SPEC.md)에서 확인합니다. 스킬 폴더만 설치했다면 이 저장소에서 [어휘 대응표](dictionary.md)와 [업무 항목 예문](tasks.md)을 열 수 있습니다.
 
 스킬을 호출한 요청에만 적용합니다. Codex에서는 `$ste-ko 문서 이 절차서를 검토해 줘`처럼 씁니다. 표면은 `문서`, `대화`, `코딩`, `UI` 중에서 선택합니다. 생략하면 스킬은 `대화`를 씁니다.
